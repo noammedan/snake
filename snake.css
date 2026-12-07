@@ -1,0 +1,96 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #030b12;
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+h1 {
+  color: #95f9c3;
+}
+
+.scores {
+  display: flex;
+  gap: 28px;
+  font-size: 1.3rem;
+}
+
+.board {
+  position: relative;
+  /* הלוח מתכווץ כדי להיכנס גם במסך קטן או נמוך */
+  width: min(100%, 400px, 60vh);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #081c15;
+  border: 3px solid #52b788;
+  border-radius: 10px;
+  touch-action: none; /* כדי שהחלקה על הלוח לא תגלול את הדף */
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  background: rgba(3, 11, 18, 0.75);
+  border-radius: 10px;
+  font-size: 1.4rem;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 10px;
+  background: #52b788;
+  color: #030b12;
+  font-weight: bold;
+}
+
+#start {
+  padding: 10px 28px;
+}
+
+/* כפתורי חצים למסך מגע */
+.pad {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(2, 46px);
+  gap: 6px;
+}
+
+.pad button {
+  font-size: 1.3rem;
+  touch-action: manipulation;
+}
+
+.help {
+  color: #adb5bd;
+  font-size: 0.95rem;
+  text-align: center;
+}

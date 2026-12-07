@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>משחק הנחש</title>
+  <link rel="stylesheet" href="snake.css">
+</head>
+<body>
+  <h1>🐍 משחק הנחש</h1>
+
+  <div class="scores">
+    <p>ניקוד: <strong id="score">0</strong></p>
+    <p>שיא: <strong id="best">0</strong></p>
+  </div>
+
+  <div class="board">
+    <canvas id="game" width="400" height="400" aria-label="לוח המשחק"></canvas>
+    <div class="overlay" id="overlay">
+      <p id="message">אכלו את הנקודות כדי לצבור ניקוד</p>
+      <button id="start">התחל משחק</button>
+    </div>
+  </div>
+
+  <div class="pad" dir="ltr">
+    <button style="grid-area: 1 / 2" data-dir="up" aria-label="למעלה">▲</button>
+    <button style="grid-area: 2 / 1" data-dir="left" aria-label="שמאלה">◀</button>
+    <button style="grid-area: 2 / 2" data-dir="down" aria-label="למטה">▼</button>
+    <button style="grid-area: 2 / 3" data-dir="right" aria-label="ימינה">▶</button>
+  </div>
+
+  <p class="help">חצים או WASD לתזוזה, רווח להשהיה.<br>נקודה אדומה = 1, כוכב זהב = 5 (נעלם אחרי זמן קצר)</p>
+
+  <script src="snake.js"></script>
+</body>
+</html>
